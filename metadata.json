@@ -1,0 +1,6 @@
+{
+  "name": "TokFarm Studio",
+  "description": "Платформа управления параллельной фермой мобильных аккаунтов с уникальными фингерпринтами, ротацией IP и настройкой кампаний.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

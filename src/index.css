@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0d12;
+    color: #f2f4f8;
+  }
+}
+
+/* Subtle Ken Burns motion strictly for hovered / zoomed active TikTok screens */
+@keyframes video-pan {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-video-pan {
+  animation: video-pan 9s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-disc {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* Shimmering iridescent button for collapsed Target Videos drawer */
+@keyframes iridescent-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-iridescent {
+  background: linear-gradient(
+    120deg,
+    #fe2c55 0%,
+    #a855f7 32%,
+    #25f4ee 66%,
+    #fe2c55 100%
+  );
+  background-size: 260% 260%;
+  animation: iridescent-flow 4.5s ease infinite;
+  box-shadow: 0 8px 24px -6px rgba(254, 44, 85, 0.45),
+    0 4px 14px -4px rgba(37, 244, 238, 0.3);
+}
+
+.btn-iridescent:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Clean minimal scrollbar for dense dashboard feeds */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-video-pan,
+  .animate-spin-disc,
+  .btn-iridescent {
+    animation: none;
+  }
+}
